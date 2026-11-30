@@ -66,39 +66,75 @@ function bindTablistKeyboard(tabs, onSelect) {
   });
 }
 
-// Hero Control Plane Lens & Node Inspector
+// Hero Interactive Blueprint ("How My AI Systems Work")
 const cpLenses = {
   security: {
-    title: 'Zero-Trust Enterprise Boundary',
-    desc: 'Private Azure OpenAI endpoints, Key Vault secret governance, and role-scoped retrieval ensuring proprietary documents never leak across tenant boundaries.',
+    title: 'Private Company Data Stays Private',
+    desc: 'AI runs inside private Azure cloud boundaries with strict login permissions and Key Vault security—ensuring internal documents are never shared or used to train public models.',
     focus: ['ingress', 'telemetry'],
     nodes: {
-      ingress: { label: 'RBAC & Private API', detail: 'Entra ID / JWT claims validated at the .NET API gateway before any prompt or document retrieval executes.' },
-      retrieval: { label: 'Security-Trimmed Index', detail: 'Document ACL metadata filters applied inside Azure AI Search so users only retrieve authorized records.' },
-      guardrail: { label: 'PII / PHI Isolation', detail: 'Prompt boundaries and schema validation prevent cross-tenant leakage and unsafe tool execution.' },
-      telemetry: { label: 'Key Vault & Audit', detail: 'Managed identities + Azure Key Vault secrets with immutable request lineage in Application Insights.' }
+      ingress: {
+        label: 'Permission Checks',
+        detail: 'Every user request is verified against company login rules (.NET API + RBAC) before any AI search begins.'
+      },
+      retrieval: {
+        label: 'Authorized Docs Only',
+        detail: 'Azure AI Search filters records by user permissions so people only see documents they are allowed to read.'
+      },
+      guardrail: {
+        label: 'Data Isolation',
+        detail: 'Sensitive PII/PHI and internal files remain inside private tenant boundaries with strict schema guardrails.'
+      },
+      telemetry: {
+        label: 'Key Vault & Audit Logs',
+        detail: 'Credentials live safely in Azure Key Vault while every request is logged in Application Insights for full accountability.'
+      }
     }
   },
   evaluation: {
-    title: 'Automated Groundedness & Quality Gates',
-    desc: 'LLM-as-a-Judge harnesses verify source citation fidelity, relevance, and hallucination risk before prompt or model releases reach production.',
+    title: 'Fact-Checked, Reliable AI Answers',
+    desc: 'Automated quality checks test answers against real company sources (LLM-as-a-Judge & RAG) so teams get trustworthy responses with citations instead of guesswork.',
     focus: ['retrieval', 'guardrail'],
     nodes: {
-      ingress: { label: 'Structured Intent', detail: 'Query normalization and intent routing prepare requests for deterministic retrieval pipelines.' },
-      retrieval: { label: 'Hybrid Vector + BM25', detail: 'Semantic ranking combined with vector embeddings maximizes recall on domain terminology.' },
-      guardrail: { label: 'LLM-as-a-Judge Gate', detail: 'Automated groundedness, context-relevance, and hallucination scoring validate every synthesized answer.' },
-      telemetry: { label: 'Quality Scorecards', detail: 'Continuous drift tracking and offline regression benchmarks stored alongside production traces.' }
+      ingress: {
+        label: 'Clear Question Routing',
+        detail: 'User questions are structured and routed cleanly so the AI searches the right knowledge base.'
+      },
+      retrieval: {
+        label: 'Smart Hybrid Search',
+        detail: 'Combines exact keyword matching with AI meaning search (Azure AI Search + embeddings) for high relevance.'
+      },
+      guardrail: {
+        label: 'Automated Fact-Check',
+        detail: 'LLM-as-a-Judge checks groundedness and source citations before answers are shown or released.'
+      },
+      telemetry: {
+        label: 'Quality Scorecards',
+        detail: 'Continuous accuracy benchmarks track quality over time so responses stay reliable as documents grow.'
+      }
     }
   },
   finops: {
-    title: 'Predictable Unit Economics & Telemetry',
-    desc: 'Token budget enforcement, model-tier routing, and distributed tracing in Application Insights keeping inference cost and latency aligned to SLAs.',
+    title: 'Fast Responses & Predictable Cloud Spend',
+    desc: 'Smart prompt sizing, model routing, and real-time monitoring keep response times snappy while avoiding runaway AI usage costs.',
     focus: ['retrieval', 'telemetry'],
     nodes: {
-      ingress: { label: 'Rate & Quota Control', detail: 'Per-tenant token budgets and request throttling protect downstream Azure OpenAI capacity.' },
-      retrieval: { label: 'Precision Top-K', detail: 'Tuned chunk sizing and top-k pruning strip noisy context to reduce prompt token consumption.' },
-      guardrail: { label: 'Smart Model Routing', detail: 'Route routine classification to lightweight tiers and reserve frontier models for complex synthesis.' },
-      telemetry: { label: 'Cost & Latency SLA', detail: 'Real-time token accounting, p95 latency alerts, and failure-handling telemetry in App Insights.' }
+      ingress: {
+        label: 'Usage & Rate Limits',
+        detail: 'Built-in quotas and API controls prevent accidental traffic spikes from driving up cloud bills.'
+      },
+      retrieval: {
+        label: 'Focused Context',
+        detail: 'Clean document chunking sends only the most relevant snippets to the AI—faster answers and lower token cost.'
+      },
+      guardrail: {
+        label: 'Right-Sized Models',
+        detail: 'Simple tasks use fast, economical models while complex analysis routes to frontier Azure OpenAI models.'
+      },
+      telemetry: {
+        label: 'Cost & Speed Tracking',
+        detail: 'Application Insights tracks response speed, token usage, and error recovery in real time.'
+      }
     }
   }
 };
@@ -174,228 +210,239 @@ cpNodes.forEach((node) => {
   });
 });
 
-// Interactive Production Showcase Stage + Clickable SVG Blueprints
-function svgWrap(id, content) {
-  return `
-    <svg class="arch-svg" viewBox="0 0 640 310" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Interactive System Architecture Diagram">
-      <defs>
-        <marker id="arrow-${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-          <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)" />
-        </marker>
-        <marker id="arrow-muted-${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-          <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--steel)" />
-        </marker>
-      </defs>
-      ${content}
-    </svg>
-  `;
-}
-
-function svgNode(nodeId, x, y, w, h, tag, title, sub, highlight = false) {
-  const stroke = highlight ? 'var(--accent)' : 'var(--rule-strong)';
-  const fill = highlight ? 'var(--surface-2)' : 'var(--surface)';
-  return `
-    <g class="svg-node" data-node-id="${nodeId}" tabindex="0" role="button" aria-label="${title} — ${sub}">
-      <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="${fill}" stroke="${stroke}" stroke-width="1.25" />
-      <text x="${x + 12}" y="${y + 20}" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="9.5" letter-spacing="0.06em">${tag}</text>
-      <text x="${x + 12}" y="${y + 39}" fill="var(--text)" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="12.5">${title}</text>
-      <text x="${x + 12}" y="${y + 56}" fill="var(--text-muted)" font-family="Inter, sans-serif" font-size="10.5">${sub}</text>
-    </g>
-  `;
-}
-
-function svgEdge(from, to, x1, y1, x2, y2, markerId, muted = false) {
-  const stroke = muted ? 'var(--steel)' : 'var(--accent)';
-  const dash = muted ? 'stroke-dasharray="4 3"' : '';
-  const width = muted ? '1.25' : '1.5';
-  return `<line class="svg-edge" data-from="${from}" data-to="${to}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${stroke}" stroke-width="${width}" ${dash} marker-end="url(#${markerId})" />`;
-}
-
+// Responsive Interactive Project Showcase
 const showcaseOrder = ['genai', 'calpine', 'ecms', 'clinical'];
 
 const showcaseSystems = {
   genai: {
-    caption: 'Topology · Hybrid RAG & RBAC Boundary',
+    caption: 'System Flow · Smart Document Q&A',
     layerTag: 'Azure Private Cloud',
+    boundary: 'Private Company Network & Access Control',
     tag: 'Generative AI · FNF India · 2024 – Present',
-    title: 'Enterprise GenAI & Hybrid RAG Platform',
+    title: 'Enterprise AI Q&A & Document Search',
     problem:
-      'Enable trusted, low-hallucination document intelligence across complex internal repositories without exposing proprietary data.',
+      'Teams needed fast, accurate answers from thousands of internal company documents without risking data leaks or made-up AI responses.',
     arch:
-      'Automated Azure Blob & Logic Apps ingestion feeding hybrid lexical + vector indexing in Azure AI Search, orchestrated via Azure OpenAI and .NET Core APIs.',
+      'Automated Azure Blob & Logic Apps ingestion feeding hybrid search in Azure AI Search, connected to Azure OpenAI through secure .NET Core APIs and an Angular web app.',
     outcome:
-      'Production-grade grounded Q&A with citation fidelity, enterprise RBAC isolation, and deterministic latency budgets.',
-    controls: ['Azure OpenAI', 'Azure AI Search', 'Hybrid Vector RAG', '.NET Core API', 'Angular', 'Enterprise RBAC'],
+      'Employees get reliable, source-backed answers in seconds while company permissions (RBAC) and cloud cost controls stay fully enforced.',
+    controls: ['Azure OpenAI', 'Azure AI Search', 'RAG Pipelines', '.NET Core API', 'Angular', 'Access Control'],
     defaultNode: 'gateway',
-    nodes: {
-      client: { label: '01 · Angular Workspace', text: 'Enterprise-authenticated Angular UI embedding conversational Q&A and citation inspection directly inside business workflows.' },
-      ingest: { label: '02 · Blob + Logic Apps', text: 'Automated lifecycle pipelines ingesting, chunking, and generating vector embeddings whenever source documents update.' },
-      gateway: { label: '03 · .NET Core Web API', text: 'Central orchestration API enforcing RBAC access policies, prompt guardrails, and response streaming.' },
-      retrieval: { label: '04 · Azure AI Search', text: 'Hybrid semantic + vector index combining keyword precision (BM25) with embedding similarity across large repositories.' },
-      reasoning: { label: '05 · Azure OpenAI', text: 'Private-endpoint LLM synthesis grounded strictly in retrieved context chunks with citation output.' },
-      assurance: { label: '06 · Eval & Telemetry', text: 'SQL Server state + Application Insights distributed tracing monitoring latency, relevance, and token spend.' }
-    },
-    svg: svgWrap(
-      'genai',
-      `
-      <rect x="198" y="16" width="424" height="278" rx="6" fill="none" stroke="var(--steel)" stroke-opacity="0.45" stroke-dasharray="5 4" />
-      <text x="212" y="34" fill="var(--steel)" font-family="JetBrains Mono, monospace" font-size="9.5" letter-spacing="0.06em">PRIVATE TENANT &amp; RBAC BOUNDARY</text>
-
-      ${svgNode('client', 16, 55, 166, 70, '01 · CLIENT', 'Angular Workspace', 'Enterprise SSO / RBAC')}
-      ${svgNode('ingest', 16, 175, 166, 70, '02 · INGEST', 'Blob + Logic Apps', 'Automated Chunk &amp; Embed')}
-
-      ${svgNode('gateway', 214, 55, 176, 70, '03 · GATEWAY', '.NET Core Web API', 'Auth &amp; Prompt Guardrails', true)}
-      ${svgNode('retrieval', 214, 175, 176, 70, '04 · RETRIEVAL', 'Azure AI Search', 'Hybrid Vector + BM25', true)}
-
-      ${svgNode('reasoning', 426, 55, 180, 70, '05 · REASONING', 'Azure OpenAI', 'Grounded Synthesis', true)}
-      ${svgNode('assurance', 426, 175, 180, 70, '06 · ASSURANCE', 'Eval &amp; Telemetry', 'SQL + App Insights')}
-
-      ${svgEdge('client', 'gateway', 182, 90, 210, 90, 'arrow-genai')}
-      ${svgEdge('ingest', 'retrieval', 182, 210, 210, 210, 'arrow-genai')}
-      ${svgEdge('gateway', 'retrieval', 302, 125, 302, 171, 'arrow-genai')}
-      ${svgEdge('gateway', 'reasoning', 390, 90, 422, 90, 'arrow-genai')}
-      ${svgEdge('retrieval', 'reasoning', 390, 210, 422, 105, 'arrow-muted-genai', true)}
-      ${svgEdge('reasoning', 'assurance', 516, 125, 516, 171, 'arrow-muted-genai', true)}
-      `
-    )
+    steps: [
+      {
+        id: 'client',
+        step: 'STEP 01 · USER APP',
+        name: 'Angular Web Workspace',
+        sub: 'Company login & chat interface',
+        detail: 'Business users ask plain-English questions inside an Angular web app protected by existing company sign-in.'
+      },
+      {
+        id: 'ingest',
+        step: 'STEP 02 · AUTO-SYNC',
+        name: 'Automated Document Sync',
+        sub: 'Azure Blob Storage + Logic Apps',
+        detail: 'Whenever new files are uploaded, Azure Logic Apps automatically splits, prepares, and indexes them without manual work.'
+      },
+      {
+        id: 'gateway',
+        step: 'STEP 03 · SECURITY API',
+        name: '.NET Core API Gateway',
+        sub: 'Permission checks & safety rules',
+        detail: 'Core backend service checks user permissions (RBAC), applies prompt safety rules, and coordinates the AI response.',
+        core: true
+      },
+      {
+        id: 'retrieval',
+        step: 'STEP 04 · SMART SEARCH',
+        name: 'Azure AI Search',
+        sub: 'Keyword + meaning search',
+        detail: 'Finds the exact paragraphs relevant to the user’s question across large repositories using hybrid vector and keyword search.',
+        core: true
+      },
+      {
+        id: 'reasoning',
+        step: 'STEP 05 · AI ANSWER',
+        name: 'Azure OpenAI',
+        sub: 'Source-backed synthesis',
+        detail: 'Generates clear, helpful answers strictly from the verified company documents found in Step 04.',
+        core: true
+      },
+      {
+        id: 'assurance',
+        step: 'STEP 06 · MONITORING',
+        name: 'Logs & Cost Tracking',
+        sub: 'SQL Server + App Insights',
+        detail: 'Tracks response speed, usage costs, and answer quality in Application Insights for full production reliability.'
+      }
+    ]
   },
 
   calpine: {
-    caption: 'Topology · Event-Driven Energy Messaging',
-    layerTag: 'High-Throughput Cloud',
+    caption: 'System Flow · High-Volume Cloud Messaging',
+    layerTag: 'Event-Driven Azure',
+    boundary: 'Azure Event-Driven Messaging Mesh',
     tag: 'Energy Cloud · HansIT Serv · 2023 – 2024',
     title: 'Calpine Energy Solutions Platform',
     problem:
-      'Process high-throughput energy domain events reliably across distributed consumers without brittle point-to-point coupling.',
+      'Energy systems generate massive streams of live updates—if services are tightly connected, a slowdown in one area can stall the whole platform.',
     arch:
-      '.NET 10 microservices publishing to Azure Service Bus topics and queues, backed by Cosmos DB, Blob Storage, and Angular operations portals.',
+      'Modular .NET 10 microservices exchanging messages asynchronously through Azure Service Bus topics and queues, backed by Cosmos DB, Blob Storage, and Angular.',
     outcome:
-      'Resilient, horizontally scalable event-driven architecture with isolated failure recovery and observable cloud SLAs.',
-    controls: ['.NET 10 Microservices', 'Azure Service Bus', 'Pub/Sub Topics', 'Cosmos DB', 'Blob Storage', 'CI/CD & Insights'],
+      'A resilient, high-throughput energy platform that scales smoothly under heavy traffic and recovers cleanly from isolated faults.',
+    controls: ['.NET 10', 'Azure Service Bus', 'Cosmos DB', 'Blob Storage', 'Angular', 'CI/CD & Monitoring'],
     defaultNode: 'broker',
-    nodes: {
-      portal: { label: '01 · Angular UI', text: 'Operations portal built with Angular and Web APIs for real-time energy workflow visibility.' },
-      feeds: { label: '02 · Energy Streams', text: 'High-volume domain events ingested asynchronously without blocking upstream producers.' },
-      broker: { label: '03 · Azure Service Bus', text: 'Pub/Sub topics, filtered subscriptions, queues, and dead-letter handling decoupling services under load.' },
-      compute: { label: '04 · .NET 10 Workers', text: 'Modular .NET 10 microservices consuming messages idempotently with fault isolation.' },
-      storage: { label: '05 · Cosmos DB & Blob', text: 'Globally distributed NoSQL state in Cosmos DB paired with Azure Blob Storage for payload archives.' }
-    },
-    svg: svgWrap(
-      'calpine',
-      `
-      <rect x="198" y="16" width="424" height="278" rx="6" fill="none" stroke="var(--steel)" stroke-opacity="0.45" stroke-dasharray="5 4" />
-      <text x="212" y="34" fill="var(--steel)" font-family="JetBrains Mono, monospace" font-size="9.5" letter-spacing="0.06em">AZURE EVENT-DRIVEN MESH</text>
-
-      ${svgNode('portal', 16, 55, 166, 70, '01 · PORTAL', 'Angular UI', 'Operations Dashboard')}
-      ${svgNode('feeds', 16, 175, 166, 70, '02 · FEEDS', 'Energy Streams', 'High-Volume Telemetry')}
-
-      ${svgNode('broker', 214, 115, 176, 72, '03 · BROKER', 'Azure Service Bus', 'Topics · Queues · DLQ', true)}
-
-      ${svgNode('compute', 426, 55, 180, 70, '04 · COMPUTE', '.NET 10 Workers', 'Idempotent Consumers', true)}
-      ${svgNode('storage', 426, 175, 180, 70, '05 · STORAGE', 'Cosmos DB &amp; Blob', 'Low-Latency Persistence')}
-
-      ${svgEdge('portal', 'broker', 182, 90, 210, 136, 'arrow-calpine')}
-      ${svgEdge('feeds', 'broker', 182, 210, 210, 164, 'arrow-calpine')}
-      ${svgEdge('broker', 'compute', 390, 138, 422, 94, 'arrow-calpine')}
-      ${svgEdge('broker', 'storage', 390, 164, 422, 206, 'arrow-muted-calpine', true)}
-      ${svgEdge('compute', 'storage', 516, 125, 516, 171, 'arrow-calpine')}
-      `
-    )
+    steps: [
+      {
+        id: 'portal',
+        step: 'STEP 01 · OPERATIONS UI',
+        name: 'Angular Control Portal',
+        sub: 'Live workflow dashboard',
+        detail: 'Gives operations teams real-time visibility into energy workflows, account updates, and system status.'
+      },
+      {
+        id: 'feeds',
+        step: 'STEP 02 · LIVE DATA',
+        name: 'High-Volume Energy Events',
+        sub: 'Continuous data streams',
+        detail: 'Captures incoming energy events reliably without making upstream systems wait.'
+      },
+      {
+        id: 'broker',
+        step: 'STEP 03 · MESSAGING HUB',
+        name: 'Azure Service Bus',
+        sub: 'Reliable queues & retry safety',
+        detail: 'Acts as a shock absorber between services using topics, queues, and automatic dead-letter retries so no message is lost.',
+        core: true
+      },
+      {
+        id: 'compute',
+        step: 'STEP 04 · PROCESSING',
+        name: '.NET 10 Workers',
+        sub: 'Independent microservices',
+        detail: 'Fast .NET 10 services process tasks independently in the background and scale automatically during peak demand.',
+        core: true
+      },
+      {
+        id: 'storage',
+        step: 'STEP 05 · CLOUD STORAGE',
+        name: 'Cosmos DB & Blob Storage',
+        sub: 'Fast database + file archive',
+        detail: 'Stores operational state in globally fast Cosmos DB alongside reliable Azure Blob Storage for large payloads.'
+      }
+    ]
   },
 
   ecms: {
-    caption: 'Topology · Modular Governance & Telemetry',
-    layerTag: 'Zero-Trust SaaS',
+    caption: 'System Flow · Secure Enterprise SaaS',
+    layerTag: 'Zero-Trust Cloud',
+    boundary: 'Governed Cloud SaaS Boundary',
     tag: 'Enterprise SaaS · HansIT Serv · 2022 – 2024',
-    title: 'Enterprise Content Management System (eCMS)',
+    title: 'Enterprise Content Management (eCMS)',
     problem:
-      'Modernize enterprise content workflows with centralized secret governance, modular service boundaries, and rapid incident diagnostics.',
+      'Legacy content systems are hard to update safely, often mix credentials into code, and make troubleshooting production issues slow.',
     arch:
-      'Modular .NET 10 Web API & MVC Core domain services integrated with Azure Key Vault for managed secrets and Application Insights for end-to-end tracing.',
+      'Clean modular .NET 10 Web API and MVC Core services paired with Azure Key Vault for secret management and Application Insights for full observability.',
     outcome:
-      'Maintainable multi-module SaaS architecture with zero hardcoded credentials and proactive production observability.',
-    controls: ['.NET 10', 'Web API & MVC Core', 'Azure Key Vault', 'Application Insights', 'Modular Architecture', 'CI/CD Pipelines'],
+      'Faster feature delivery with modular architecture, zero hardcoded passwords/keys, and rapid production issue diagnosis.',
+    controls: ['.NET 10', 'Web API & MVC Core', 'Azure Key Vault', 'App Insights', 'Modular Design', 'CI/CD'],
     defaultNode: 'domain',
-    nodes: {
-      access: { label: '01 · Enterprise Clients', text: 'Web API & MVC Core endpoints serving structured enterprise content management workflows.' },
-      domain: { label: '02 · Modular .NET 10', text: 'Cleanly separated domain modules enabling independent maintenance, testing, and extension.' },
-      secrets: { label: '03 · Azure Key Vault', text: 'Centralized secret, certificate, and connection governance eliminating hardcoded environment credentials.' },
-      telemetry: { label: '04 · App Insights', text: 'End-to-end distributed tracing, dependency timings, and exception diagnostics across environments.' },
-      data: { label: '05 · Enterprise Store', text: 'Audited relational and blob storage backing enterprise document and content lifecycles.' }
-    },
-    svg: svgWrap(
-      'ecms',
-      `
-      <rect x="198" y="16" width="424" height="278" rx="6" fill="none" stroke="var(--steel)" stroke-opacity="0.45" stroke-dasharray="5 4" />
-      <text x="212" y="34" fill="var(--steel)" font-family="JetBrains Mono, monospace" font-size="9.5" letter-spacing="0.06em">GOVERNED SAAS CONTROL PLANE</text>
-
-      ${svgNode('access', 16, 115, 166, 72, '01 · ACCESS', 'Enterprise Clients', 'MVC Core &amp; Web API')}
-
-      ${svgNode('domain', 214, 55, 176, 70, '02 · DOMAIN', 'Modular .NET 10', 'Content &amp; Workflow Core', true)}
-      ${svgNode('secrets', 214, 175, 176, 70, '03 · SECRETS', 'Azure Key Vault', 'Managed Identity &amp; Keys', true)}
-
-      ${svgNode('telemetry', 426, 55, 180, 70, '04 · TELEMETRY', 'App Insights', 'Distributed Tracing')}
-      ${svgNode('data', 426, 175, 180, 70, '05 · DATA', 'Enterprise Store', 'Audited Content &amp; Blobs')}
-
-      ${svgEdge('access', 'domain', 182, 145, 210, 95, 'arrow-ecms')}
-      ${svgEdge('secrets', 'domain', 302, 175, 302, 129, 'arrow-muted-ecms', true)}
-      ${svgEdge('domain', 'telemetry', 390, 90, 422, 90, 'arrow-muted-ecms', true)}
-      ${svgEdge('domain', 'data', 390, 106, 422, 202, 'arrow-ecms')}
-      `
-    )
+    steps: [
+      {
+        id: 'access',
+        step: 'STEP 01 · WEB & API',
+        name: 'Enterprise Web Portal',
+        sub: 'MVC Core & REST APIs',
+        detail: 'Provides clean, role-based web workflows and APIs for managing enterprise content at scale.'
+      },
+      {
+        id: 'domain',
+        step: 'STEP 02 · CORE ENGINE',
+        name: 'Modular .NET 10 Services',
+        sub: 'Clean, maintainable modules',
+        detail: 'Separates content, workflow, and user modules cleanly so teams can ship updates without breaking other areas.',
+        core: true
+      },
+      {
+        id: 'secrets',
+        step: 'STEP 03 · SECRET SAFETY',
+        name: 'Azure Key Vault',
+        sub: 'Centralized key governance',
+        detail: 'Stores all passwords, API keys, and certificates securely outside code using managed cloud identities.',
+        core: true
+      },
+      {
+        id: 'telemetry',
+        step: 'STEP 04 · DIAGNOSTICS',
+        name: 'Application Insights',
+        sub: 'End-to-end health tracking',
+        detail: 'Monitors live response speeds and traces errors across services so engineers spot and fix issues in minutes.'
+      }
+    ]
   },
 
   clinical: {
-    caption: 'Topology · Regulated Clinical & OCR Ingestion',
-    layerTag: 'HL7 / FHIR / PHI',
+    caption: 'System Flow · Healthcare & Fast OCR',
+    layerTag: 'PHI & Document Pipelines',
+    boundary: 'Protected Health Data & OCR Pipeline',
     tag: 'Healthcare & OCR · HealthTech & Knovos · 2016 – 2022',
-    title: 'Clinical EHR & High-Throughput Extraction',
+    title: 'Clinical Data & High-Speed Document OCR',
     problem:
-      'Normalize heterogeneous structured and unstructured clinical EHR records while safeguarding PHI—and eliminate bottlenecks in large-scale document extraction.',
+      'Hospital systems store patient records in incompatible formats, and scanning large volumes of PDF/image documents created major slowdowns.',
     arch:
-      'C#/.NET ingestion and multithreaded OCR pipelines normalizing HL7, FHIR, and ICD schemas with automated Puppeteer acquisition and SQL Server warehousing.',
+      'C#/.NET ingestion and multithreaded OCR pipelines normalizing HL7, FHIR, and ICD healthcare standards with automated web capture (Puppeteer) and SQL Server.',
     outcome:
-      'Compliant clinical interoperability across EHR sources, paired with up to ~70% faster document & OCR extraction throughput at scale.',
-    controls: ['HL7 / FHIR / ICD', 'PHI Protection', '.NET / C#', 'Multithreaded OCR', '~70% Pipeline Speedup', 'SQL Server'],
+      'Reliable, privacy-safe healthcare interoperability across EHR systems—plus up to ~70% faster document and OCR extraction at scale.',
+    controls: ['HL7 / FHIR / ICD', 'Patient Privacy (PHI)', '.NET / C#', 'Multithreaded OCR', '~70% Speedup', 'SQL Server'],
     defaultNode: 'engine',
-    nodes: {
-      sources: { label: '01 · Clinical EHR Feeds', text: 'Structured and unstructured medical records arriving from heterogeneous clinical EHR platforms.' },
-      capture: { label: '02 · Automated Ingest', text: 'C#/.NET scraping, HTML Agility Pack parsing, and headless Puppeteer extraction across portals.' },
-      engine: { label: '03 · Multithreaded OCR', text: 'Parallelized OCR and embedded-text processing achieving up to ~70% faster throughput on scanned and native files.' },
-      schema: { label: '04 · Canonical Normalizer', text: 'HL7, FHIR, ICD, and custom JSON normalization enforcing clinical data consistency and PHI protection.' },
-      store: { label: '05 · PHI-Safe Store', text: 'Validated clinical data persisted in SQL Server powering downstream analytics and care applications.' }
-    },
-    svg: svgWrap(
-      'clinical',
-      `
-      <rect x="198" y="16" width="424" height="278" rx="6" fill="none" stroke="var(--steel)" stroke-opacity="0.45" stroke-dasharray="5 4" />
-      <text x="212" y="34" fill="var(--steel)" font-family="JetBrains Mono, monospace" font-size="9.5" letter-spacing="0.06em">PHI COMPLIANCE &amp; NORMALIZATION ZONE</text>
-
-      ${svgNode('sources', 16, 55, 166, 70, '01 · SOURCES', 'Clinical EHR Feeds', 'HL7 · FHIR · Unstructured')}
-      ${svgNode('capture', 16, 175, 166, 70, '02 · CAPTURE', 'Automated Ingest', 'Puppeteer &amp; Native Docs')}
-
-      ${svgNode('engine', 214, 55, 176, 70, '03 · ENGINE', 'Multithreaded OCR', '~70% Speed Optimization', true)}
-      ${svgNode('schema', 214, 175, 176, 70, '04 · SCHEMA', 'Canonical Normalizer', 'HL7 / FHIR / ICD JSON', true)}
-
-      ${svgNode('store', 426, 115, 180, 72, '05 · CLINICAL CORE', 'PHI-Safe Store', 'SQL Server &amp; Care APIs')}
-
-      ${svgEdge('sources', 'engine', 182, 90, 210, 90, 'arrow-clinical')}
-      ${svgEdge('capture', 'schema', 182, 210, 210, 210, 'arrow-clinical')}
-      ${svgEdge('engine', 'schema', 302, 125, 302, 171, 'arrow-clinical')}
-      ${svgEdge('schema', 'store', 390, 198, 422, 162, 'arrow-clinical')}
-      ${svgEdge('engine', 'store', 390, 98, 422, 138, 'arrow-muted-clinical', true)}
-      `
-    )
+    steps: [
+      {
+        id: 'sources',
+        step: 'STEP 01 · MEDICAL DATA',
+        name: 'Hospital & EHR Records',
+        sub: 'Structured & scanned files',
+        detail: 'Collects patient data and clinical documents arriving from multiple healthcare portals and EHR formats.'
+      },
+      {
+        id: 'capture',
+        step: 'STEP 02 · AUTOMATION',
+        name: 'Automated Data Capture',
+        sub: 'C#/.NET + Puppeteer',
+        detail: 'Replaces manual data entry by automatically extracting portal records and parsing embedded files safely.'
+      },
+      {
+        id: 'engine',
+        step: 'STEP 03 · HIGH SPEED',
+        name: 'Parallel OCR Engine',
+        sub: '~70% faster text extraction',
+        detail: 'Re-engineered multithreaded OCR and text extraction pipelines to process native and scanned files up to ~70% faster.',
+        core: true
+      },
+      {
+        id: 'schema',
+        step: 'STEP 04 · STANDARDIZATION',
+        name: 'HL7 / FHIR Normalizer',
+        sub: 'Clean, unified medical format',
+        detail: 'Converts mismatched clinical codes (HL7, FHIR, ICD) into one clean, privacy-safe JSON structure.',
+        core: true
+      },
+      {
+        id: 'store',
+        step: 'STEP 05 · CLINICAL STORE',
+        name: 'Protected SQL Database',
+        sub: 'Analytics & care apps',
+        detail: 'Safeguards sensitive patient information (PHI) while feeding clean data to downstream healthcare apps.'
+      }
+    ]
   }
 };
 
 let activeSysKey = 'genai';
 const showcaseTabs = document.querySelectorAll('.showcase-tab');
 const showcaseStage = document.getElementById('showcaseStage');
+const bpFlowGrid = document.getElementById('bpFlowGrid');
 const dossierPane = document.getElementById('dossierPane');
 const diagramCaption = document.getElementById('diagramCaption');
 const diagramLayerTag = document.getElementById('diagramLayerTag');
-const diagramSvgWrap = document.getElementById('diagramSvgWrap');
 const diLabel = document.getElementById('diLabel');
 const diText = document.getElementById('diText');
 const dpTag = document.getElementById('dpTag');
@@ -408,41 +455,53 @@ const stageCounter = document.getElementById('stageCounter');
 const prevSysBtn = document.getElementById('prevSysBtn');
 const nextSysBtn = document.getElementById('nextSysBtn');
 
-function selectDiagramNode(sysKey, nodeId) {
+function selectFlowStep(sysKey, stepId) {
   const sys = showcaseSystems[sysKey];
-  if (!sys || !sys.nodes[nodeId]) return;
+  if (!sys) return;
+  const step = sys.steps.find((s) => s.id === stepId);
+  if (!step) return;
 
-  const svgNodes = diagramSvgWrap?.querySelectorAll('.svg-node') || [];
-  const svgEdges = diagramSvgWrap?.querySelectorAll('.svg-edge') || [];
-
-  svgNodes.forEach((n) => {
-    n.classList.toggle('is-selected', n.getAttribute('data-node-id') === nodeId);
+  bpFlowGrid?.querySelectorAll('.bp-node').forEach((btn) => {
+    const active = btn.getAttribute('data-step-id') === stepId;
+    btn.classList.toggle('is-selected', active);
+    btn.setAttribute('aria-pressed', String(active));
   });
 
-  svgEdges.forEach((edge) => {
-    const connected =
-      edge.getAttribute('data-from') === nodeId || edge.getAttribute('data-to') === nodeId;
-    edge.classList.toggle('is-lit', connected);
-    edge.classList.toggle('is-dim', !connected);
-  });
-
-  if (diLabel) diLabel.textContent = sys.nodes[nodeId].label;
-  if (diText) diText.textContent = sys.nodes[nodeId].text;
+  if (diLabel) diLabel.textContent = `${step.step} — ${step.name}`;
+  if (diText) diText.textContent = step.detail;
 }
 
-function bindDiagramNodes(sysKey) {
-  const svgNodes = diagramSvgWrap?.querySelectorAll('.svg-node') || [];
-  svgNodes.forEach((node) => {
-    const nodeId = node.getAttribute('data-node-id');
-    const activate = () => selectDiagramNode(sysKey, nodeId);
-    node.addEventListener('click', activate);
-    node.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        activate();
-      }
+function renderBlueprintGrid(sysKey) {
+  const sys = showcaseSystems[sysKey];
+  if (!sys || !bpFlowGrid) return;
+
+  const nodesHtml = sys.steps
+    .map(
+      (s) => `
+      <button type="button" class="bp-node ${s.core ? 'is-core' : ''}" data-step-id="${s.id}" aria-pressed="false">
+        <span class="bp-node-step">${s.step}</span>
+        <span class="bp-node-name">${s.name}</span>
+        <span class="bp-node-sub">${s.sub}</span>
+      </button>
+    `
+    )
+    .join('');
+
+  bpFlowGrid.innerHTML = `
+    <div class="bp-flow-banner">
+      <span>${sys.boundary || sys.layerTag}</span>
+      <span>Tap any step to inspect</span>
+    </div>
+    ${nodesHtml}
+  `;
+
+  bpFlowGrid.querySelectorAll('.bp-node').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      selectFlowStep(sysKey, btn.getAttribute('data-step-id'));
     });
   });
+
+  selectFlowStep(sysKey, sys.defaultNode);
 }
 
 function selectSystem(key, updateHash = false) {
@@ -460,17 +519,14 @@ function selectSystem(key, updateHash = false) {
     showcaseStage.setAttribute('aria-labelledby', `sysTab-${key}`);
   }
 
-  diagramSvgWrap?.classList.add('is-swapping');
+  bpFlowGrid?.classList.add('is-swapping');
   dossierPane?.classList.add('is-swapping');
 
   setTimeout(() => {
     if (diagramCaption) diagramCaption.textContent = sys.caption;
     if (diagramLayerTag) diagramLayerTag.textContent = sys.layerTag;
-    if (diagramSvgWrap) {
-      diagramSvgWrap.innerHTML = sys.svg;
-      bindDiagramNodes(key);
-      selectDiagramNode(key, sys.defaultNode);
-    }
+    renderBlueprintGrid(key);
+
     if (dpTag) dpTag.textContent = sys.tag;
     if (dpTitle) dpTitle.textContent = sys.title;
     if (dpProblem) dpProblem.textContent = sys.problem;
@@ -484,7 +540,7 @@ function selectSystem(key, updateHash = false) {
       stageCounter.textContent = `0${idx} / 0${showcaseOrder.length}`;
     }
 
-    diagramSvgWrap?.classList.remove('is-swapping');
+    bpFlowGrid?.classList.remove('is-swapping');
     dossierPane?.classList.remove('is-swapping');
   }, 90);
 
@@ -494,7 +550,10 @@ function selectSystem(key, updateHash = false) {
 }
 
 showcaseTabs.forEach((tab) => {
-  tab.addEventListener('click', () => selectSystem(tab.getAttribute('data-sys'), true));
+  tab.addEventListener('click', () => {
+    selectSystem(tab.getAttribute('data-sys'), true);
+    tab.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+  });
 });
 
 bindTablistKeyboard(showcaseTabs, (tab) => selectSystem(tab.getAttribute('data-sys'), true));
@@ -511,7 +570,7 @@ nextSysBtn?.addEventListener('click', () => {
   selectSystem(nextKey, true);
 });
 
-// Initialize from URL hash if present (e.g. #showcase-calpine)
+// Initialize from URL hash if present
 const hashMatch = window.location.hash.match(/^#showcase-(genai|calpine|ecms|clinical)$/);
 if (hashMatch) {
   selectSystem(hashMatch[1], false);
@@ -520,7 +579,36 @@ if (hashMatch) {
   selectSystem('genai', false);
 }
 
-// Expandable Role Details in Experience & Track Record
+// Skills & Architecture Filter Highlight
+const archFilterBtns = document.querySelectorAll('.filter-btn');
+const archCols = document.querySelectorAll('#archGrid .arch-col');
+
+function applyArchFilter(cat) {
+  archFilterBtns.forEach((btn) => {
+    const active = btn.getAttribute('data-arch-filter') === cat;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-selected', String(active));
+  });
+
+  archCols.forEach((col) => {
+    const colCat = col.getAttribute('data-arch-cat');
+    if (cat === 'all') {
+      col.classList.remove('is-dimmed', 'is-highlighted');
+    } else {
+      const match = colCat === cat;
+      col.classList.toggle('is-highlighted', match);
+      col.classList.toggle('is-dimmed', !match);
+    }
+  });
+}
+
+archFilterBtns.forEach((btn) => {
+  btn.addEventListener('click', () => applyArchFilter(btn.getAttribute('data-arch-filter')));
+});
+
+bindTablistKeyboard(archFilterBtns, (btn) => applyArchFilter(btn.getAttribute('data-arch-filter')));
+
+// Expandable Role Details in Career & Education
 document.querySelectorAll('.pedigree-toggle').forEach((btn) => {
   btn.addEventListener('click', () => {
     const targetId = btn.getAttribute('aria-controls');
@@ -568,7 +656,7 @@ document.querySelectorAll('.contact-copy-btn').forEach((btn) => {
   });
 });
 
-// Scroll Progress & Reliable Active Nav Scroll-Spy
+// Scroll Progress & Active Nav Scroll-Spy
 const scrollProgress = document.getElementById('scrollProgress');
 const sections = Array.from(document.querySelectorAll('main section[id]'));
 const navItems = document.querySelectorAll('.nav-links a');
