@@ -4,42 +4,46 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Jayesh Dengada — Senior AI Engineer &amp; GenAI Architect</title>
-  <meta name="description" content="Portfolio of Jayesh Dengada — Senior AI Engineer &amp; GenAI Architect with 10+ years of experience in Azure OpenAI, RAG, Agentic AI, .NET, Python, and Cloud-Native Architecture." />
+  <meta name="description" content="Portfolio of Jayesh Dengada — Senior AI Engineer &amp; GenAI Architect designing production-grade Generative AI, Hybrid RAG, and cloud-native Azure &amp; .NET platforms." />
+  <meta name="theme-color" content="#0a0c10" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f6f5f0" media="(prefers-color-scheme: light)" />
   <meta property="og:title" content="Jayesh Dengada — Senior AI Engineer &amp; GenAI Architect" />
-  <meta property="og:description" content="Transforming Generative AI concepts into secure, scalable, production-ready enterprise solutions." />
+  <meta property="og:description" content="Transforming Generative AI concepts into secure, observable, production-ready enterprise platforms." />
   <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Jayesh Dengada — Senior AI Engineer &amp; GenAI Architect" />
+  <meta name="twitter:description" content="Production-grade GenAI, RAG, and cloud-native architecture for regulated enterprise." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%2311141b'/%3E%3Crect x='2' y='2' width='60' height='60' rx='8' fill='none' stroke='%23cfa167' stroke-opacity='0.55' stroke-width='2'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='25' fill='%23cfa167'%3EJD%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Ambient Background -->
-  <div class="ambient-bg" aria-hidden="true">
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="grid-overlay"></div>
-  </div>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <div class="ambient-bg" aria-hidden="true"><div class="ambient-radial"></div></div>
 
-  <!-- Navigation -->
+  <!-- Header -->
   <header class="navbar" id="navbar">
     <div class="container nav-inner">
-      <a href="#hero" class="brand" aria-label="Jayesh Dengada Home">
+      <a href="#hero" class="brand" aria-label="Jayesh Dengada Showcase Home">
         <span class="brand-mark">JD</span>
-        <span class="brand-text">Jayesh Dengada</span>
+        <span class="brand-meta">
+          <span class="brand-name">Jayesh Dengada</span>
+          <span class="brand-role">Enterprise AI Architecture</span>
+        </span>
       </a>
 
       <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
-        <a href="#about">Philosophy</a>
-        <a href="#experience">Experience</a>
-        <a href="#projects">Systems</a>
-        <a href="#skills">Skills</a>
-        <a href="#education">Credentials</a>
+        <a href="#showcase">Showcase</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#governance">Governance</a>
+        <a href="#pedigree">Impact &amp; Services</a>
         <a href="#contact">Contact</a>
       </nav>
 
       <div class="nav-actions">
-        <button class="theme-toggle" id="themeToggle" aria-label="Toggle color theme" title="Toggle theme">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle color theme" title="Toggle light/dark theme">
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <circle cx="12" cy="12" r="5"></circle>
             <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
@@ -48,7 +52,7 @@
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
           </svg>
         </button>
-        <a href="#contact" class="btn btn-primary btn-sm">Let's Talk</a>
+        <a href="#contact" class="btn btn-primary btn-sm">Let’s Talk</a>
         <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu" aria-expanded="false">
           <span></span><span></span><span></span>
         </button>
@@ -57,514 +61,490 @@
   </header>
 
   <main>
-    <!-- Hero Section -->
+    <!-- Hero -->
     <section class="hero" id="hero">
-      <div class="container hero-grid">
-        <div class="hero-content reveal">
-          <div class="status-pill">
-            <span class="pulse-dot"></span>
-            <span>Open to GenAI Architect · Staff / Lead AI Engineer Roles</span>
-          </div>
-          <h1 class="hero-title">
-            Jayesh <span class="gradient-text">Dengada</span>
-          </h1>
-          <p class="hero-role">
-            Senior AI Engineer &amp; GenAI Architect · Azure OpenAI · RAG · Agentic AI · .NET &amp; Python
-          </p>
-          <p class="hero-summary">
-            I bridge the gap between cutting-edge Generative AI and enterprise-grade engineering—transforming AI concepts into secure, observable, production-ready platforms across regulated healthcare, energy, and enterprise domains.
-          </p>
-
-          <div class="hero-cta">
-            <a href="#projects" class="btn btn-primary">
-              <span>Explore Architecture &amp; Work</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </a>
-            <a href="https://www.linkedin.com/in/jdengada/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
-              <span>LinkedIn</span>
-            </a>
-            <a href="https://github.com/jdengada3/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"/></svg>
-              <span>GitHub</span>
-            </a>
-          </div>
-
-          <div class="hero-meta">
-            <span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-              Ahmedabad, Gujarat, India
-            </span>
-            <span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 7h-9M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg>
-              FNF India Private Limited
-            </span>
-          </div>
-        </div>
-
-        <!-- Hero Architecture Card -->
-        <div class="hero-visual reveal">
-          <div class="arch-card glass-card">
-            <div class="arch-card-header">
-              <div class="window-dots"><span></span><span></span><span></span></div>
-              <span class="mono-label">enterprise-genai-ecosystem.arch</span>
-            </div>
-            <div class="arch-stack">
-              <div class="arch-layer">
-                <span class="layer-tag">01 · Orchestration</span>
-                <div class="layer-chips">
-                  <span>Azure OpenAI</span>
-                  <span>Semantic Kernel</span>
-                  <span>AutoGen</span>
-                  <span>Copilot Studio</span>
-                </div>
-              </div>
-              <div class="arch-layer">
-                <span class="layer-tag">02 · Knowledge &amp; Retrieval</span>
-                <div class="layer-chips">
-                  <span>RAG Pipelines</span>
-                  <span>Azure AI Search</span>
-                  <span>Hybrid Vector Search</span>
-                  <span>Embeddings</span>
-                </div>
-              </div>
-              <div class="arch-layer">
-                <span class="layer-tag">03 · Trust &amp; Observability</span>
-                <div class="layer-chips">
-                  <span>LLM-as-a-Judge</span>
-                  <span>Groundedness Eval</span>
-                  <span>App Insights</span>
-                  <span>Token Cost Control</span>
-                </div>
-              </div>
-              <div class="arch-layer">
-                <span class="layer-tag">04 · Enterprise Backbone</span>
-                <div class="layer-chips">
-                  <span>.NET 8 / C#</span>
-                  <span>Python</span>
-                  <span>Angular</span>
-                  <span>Service Bus</span>
-                  <span>Cosmos DB</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="stats-bento">
-            <div class="stat-box glass-card">
-              <span class="stat-value">10+</span>
-              <span class="stat-label">Years Engineering</span>
-            </div>
-            <div class="stat-box glass-card">
-              <span class="stat-value">7.5K+</span>
-              <span class="stat-label">Tech Followers</span>
-            </div>
-            <div class="stat-box glass-card">
-              <span class="stat-value">~70%</span>
-              <span class="stat-label">Pipeline Speedup</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- About & Architectural Philosophy -->
-    <section class="section" id="about">
       <div class="container">
-        <div class="section-header reveal">
-          <span class="section-eyebrow">Architectural Philosophy</span>
-          <h2 class="section-title">Beyond the LLM: Engineering the Complete AI Ecosystem</h2>
-          <p class="section-subtitle">
-            AI systems must be more than impressive demos. They must be secure by design, grounded in enterprise knowledge, measurable in quality, observable in production, and economically viable at scale.
-          </p>
-        </div>
-
-        <div class="pillars-grid">
-          <article class="pillar-card glass-card reveal">
-            <div class="pillar-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2a4 4 0 0 1 4 4v2a4 4 0 0 1-8 0V6a4 4 0 0 1 4-4z"/><path d="M16 14H8a4 4 0 0 0-4 4v2h16v-2a4 4 0 0 0-4-4z"/></svg>
+        <div class="hero-layout">
+          <div class="reveal">
+            <div class="hero-kicker">
+              <span class="live-dot"></span>
+              <span>Senior AI Engineer · GenAI, RAG &amp; Agentic AI</span>
             </div>
-            <h3>Production-Ready GenAI</h3>
-            <p>End-to-end RAG pipelines, vector &amp; hybrid search, embeddings, and agentic workflows using Azure OpenAI, Azure AI Foundry, Semantic Kernel, AutoGen, and Microsoft Copilot Studio.</p>
-          </article>
-
-          <article class="pillar-card glass-card reveal">
-            <div class="pillar-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-            </div>
-            <h3>Trustworthy AI Engineering</h3>
-            <p>Apply LLM-as-a-Judge, groundedness &amp; relevance evaluation, hallucination assessment, and AI observability to systematically improve response quality and reliability.</p>
-          </article>
-
-          <article class="pillar-card glass-card reveal">
-            <div class="pillar-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
-            </div>
-            <h3>Enterprise Integration</h3>
-            <p>Connect AI capabilities seamlessly with .NET 8, C#, REST APIs, microservices, Angular frontends, and regulated business workflows for maintainable enterprise delivery.</p>
-          </article>
-
-          <article class="pillar-card glass-card reveal">
-            <div class="pillar-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 16.98h-5.99c-1.1 0-1.95.94-2.48 1.9A4 4 0 0 1 2 17c.01-.7.2-1.4.57-2"/><path d="m6 17 3.13-5.78c.53-.97.1-2.18-.5-3.1a4 4 0 1 1 6.89-4.06"/><path d="m12 6 3.13 5.73C15.66 12.7 16.9 13 18 13a4 4 0 0 1 0 8"/></svg>
-            </div>
-            <h3>Event-Driven Architecture</h3>
-            <p>Build asynchronous, loosely coupled distributed systems using Azure Service Bus, Pub/Sub patterns, topics, subscriptions, and message-driven integration.</p>
-          </article>
-
-          <article class="pillar-card glass-card reveal">
-            <div class="pillar-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
-            </div>
-            <h3>Cloud-Native Delivery</h3>
-            <p>Leverage Azure Container Apps, Azure Functions, Logic Apps, Azure AI Search, Cosmos DB, Blob Storage, and Key Vault to deliver secure, scalable cloud platforms.</p>
-          </article>
-
-          <article class="pillar-card glass-card reveal">
-            <div class="pillar-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
-            </div>
-            <h3>Operational Excellence</h3>
-            <p>Optimize latency, token consumption, inference cost, distributed tracing, application monitoring, failure handling, and production SLA reliability.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Experience Section -->
-    <section class="section" id="experience">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="section-eyebrow">Career Journey</span>
-          <h2 class="section-title">10+ Years of Enterprise &amp; AI Engineering</h2>
-          <p class="section-subtitle">
-            From high-throughput document intelligence and healthcare interoperability to cloud-native microservices and enterprise Generative AI platforms.
-          </p>
-        </div>
-
-        <div class="timeline">
-          <!-- Role 1 -->
-          <article class="timeline-item glass-card reveal">
-            <div class="timeline-header">
-              <div>
-                <span class="timeline-badge current">Current Role</span>
-                <h3>Senior Software Engineer</h3>
-                <p class="company">FNF India Private Limited · Full-time</p>
-              </div>
-              <div class="timeline-meta">
-                <span class="date">Sep 2024 – Present</span>
-                <span class="location">Bengaluru, India · Hybrid</span>
-              </div>
-            </div>
-            <ul class="timeline-bullets">
-              <li>Architected and led an enterprise-grade Generative AI platform using <strong>Azure OpenAI</strong>, <strong>RAG</strong>, and <strong>Azure AI Search</strong> for secure, intelligent document Q&amp;A.</li>
-              <li>Designed end-to-end RAG pipelines—document ingestion, chunking strategies, embedding generation, vector indexing, and response orchestration for high relevance and low latency.</li>
-              <li>Implemented semantic and hybrid search with embeddings across large-scale internal repositories.</li>
-              <li>Owned full-stack AI integration with <strong>.NET Core Web API</strong> and <strong>Angular</strong>, alongside automated ingestion pipelines via <strong>Azure Blob Storage</strong> and <strong>Logic Apps</strong>.</li>
-            </ul>
-            <div class="tech-tags">
-              <span>Azure OpenAI</span><span>RAG</span><span>Azure AI Search</span><span>Embeddings</span><span>.NET Core</span><span>Angular</span><span>Azure Logic Apps</span><span>SQL Server</span>
-            </div>
-          </article>
-
-          <!-- Role 2 -->
-          <article class="timeline-item glass-card reveal">
-            <div class="timeline-header">
-              <div>
-                <h3>Sr. Full Stack .NET Developer</h3>
-                <p class="company">HansIT Serv Pvt Ldt · Full-time</p>
-              </div>
-              <div class="timeline-meta">
-                <span class="date">Nov 2022 – Aug 2024</span>
-                <span class="location">Tirupati, India · Remote</span>
-              </div>
-            </div>
-            <ul class="timeline-bullets">
-              <li>Acted as Technical Lead across multiple enterprise cloud-native applications using <strong>.NET 8</strong>, Web APIs, Angular, and Azure services.</li>
-              <li>Architected modular microservice-based systems and integrated Azure App Services, Service Bus, Queues, Key Vault, App Insights, Cosmos DB, and Blob Storage.</li>
-              <li>Led architecture for <strong>Calpine Energy Solutions</strong> (high-throughput event-driven energy platform) and <strong>eCMS</strong> (enterprise content management platform).</li>
-              <li>Implemented CI/CD pipelines and cloud observability, improving deployment reliability and incident diagnosis.</li>
-            </ul>
-            <div class="tech-tags">
-              <span>.NET 8</span><span>C#</span><span>Angular</span><span>Azure Service Bus</span><span>Cosmos DB</span><span>Key Vault</span><span>App Insights</span><span>CI/CD</span>
-            </div>
-          </article>
-
-          <!-- Role 3 -->
-          <article class="timeline-item glass-card reveal">
-            <div class="timeline-header">
-              <div>
-                <h3>Sr. Software Developer</h3>
-                <p class="company">HealthTech India · Full-time</p>
-              </div>
-              <div class="timeline-meta">
-                <span class="date">Jul 2019 – Nov 2022</span>
-                <span class="location">Ahmedabad, Gujarat, India</span>
-              </div>
-            </div>
-            <ul class="timeline-bullets">
-              <li>Architected healthcare data processing pipelines for large-scale clinical applications handling structured and unstructured EHR data.</li>
-              <li>Designed data normalization and interoperability workflows using <strong>HL7</strong>, <strong>FHIR</strong>, <strong>ICD</strong>, and custom JSON schemas while safeguarding sensitive PHI.</li>
-              <li>Built automated clinical data ingestion and scraping frameworks using C#/.NET, HTML Agility Pack, and headless browser automation (Puppeteer).</li>
-            </ul>
-            <div class="tech-tags">
-              <span>.NET 6</span><span>C#</span><span>HL7</span><span>FHIR</span><span>ICD</span><span>SQL Server</span><span>Puppeteer</span><span>Healthcare Pipelines</span>
-            </div>
-          </article>
-
-          <!-- Role 4 -->
-          <article class="timeline-item glass-card reveal">
-            <div class="timeline-header">
-              <div>
-                <h3>Software Engineer</h3>
-                <p class="company">Knovos · Full-time</p>
-              </div>
-              <div class="timeline-meta">
-                <span class="date">Dec 2016 – Jul 2019</span>
-                <span class="location">Gandhinagar, Gujarat, India</span>
-              </div>
-            </div>
-            <ul class="timeline-bullets">
-              <li>Led the migration of a large-scale desktop application to a modern ASP.NET web-based architecture.</li>
-              <li>Optimized document processing and text extraction pipelines, achieving up to <strong>~70% performance improvement</strong> for native and scanned files at scale.</li>
-              <li>Architected multithreaded OCR extraction, embedded content parsing, and search/indexing subsystems for enterprise eDiscovery platforms.</li>
-            </ul>
-            <div class="tech-tags">
-              <span>C#</span><span>ASP.NET</span><span>WCF Services</span><span>SignalR</span><span>Multithreading</span><span>OCR</span><span>Ext JS</span><span>SQL Server</span>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Featured Systems / Projects -->
-    <section class="section" id="projects">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="section-eyebrow">Featured Systems</span>
-          <h2 class="section-title">Production Architectures Delivered</h2>
-          <p class="section-subtitle">
-            Key enterprise platforms architected and shipped across Generative AI, Energy, Content Management, Healthcare, and eDiscovery.
-          </p>
-        </div>
-
-        <div class="projects-grid">
-          <article class="project-card glass-card reveal">
-            <div class="project-top">
-              <span class="project-domain">Generative AI · Enterprise RAG</span>
-              <span class="project-year">2024 – Present</span>
-            </div>
-            <h3>Enterprise GenAI &amp; RAG Platform</h3>
-            <p>Secure document-based Q&amp;A platform built on Azure OpenAI and Azure AI Search with automated Logic Apps ingestion, hybrid vector retrieval, .NET Core APIs, and Angular workflows.</p>
-            <div class="project-impact">
-              <span>Hybrid Vector Search</span>
-              <span>Automated Ingestion</span>
-              <span>Enterprise RBAC</span>
-            </div>
-          </article>
-
-          <article class="project-card glass-card reveal">
-            <div class="project-top">
-              <span class="project-domain">Energy · Event-Driven Cloud</span>
-              <span class="project-year">2023 – 2024</span>
-            </div>
-            <h3>Calpine Energy Solutions</h3>
-            <p>Led backend and cloud architecture for a high-throughput energy platform using .NET 8 microservices, Angular, Azure Service Bus, Queues, Cosmos DB, and Blob Storage.</p>
-            <div class="project-impact">
-              <span>High Throughput</span>
-              <span>Pub/Sub Messaging</span>
-              <span>.NET 8 + Azure</span>
-            </div>
-          </article>
-
-          <article class="project-card glass-card reveal">
-            <div class="project-top">
-              <span class="project-domain">Enterprise SaaS · Content Platform</span>
-              <span class="project-year">2022 – 2024</span>
-            </div>
-            <h3>eCMS Platform</h3>
-            <p>Architected a modular enterprise content management system powered by .NET 8, Web API, MVC Core, Azure Key Vault for secret governance, and Application Insights observability.</p>
-            <div class="project-impact">
-              <span>Modular Architecture</span>
-              <span>Key Vault Security</span>
-              <span>Full Observability</span>
-            </div>
-          </article>
-
-          <article class="project-card glass-card reveal">
-            <div class="project-top">
-              <span class="project-domain">Healthcare · Interoperability</span>
-              <span class="project-year">2019 – 2022</span>
-            </div>
-            <h3>Clinical EHR &amp; PHI Data Pipelines</h3>
-            <p>Normalized structured and unstructured medical records across EHR systems using HL7, FHIR, and ICD standards with compliant PHI extraction and automated ingestion frameworks.</p>
-            <div class="project-impact">
-              <span>HL7 / FHIR / ICD</span>
-              <span>PHI Compliance</span>
-              <span>Automated Ingestion</span>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Skills Matrix -->
-    <section class="section" id="skills">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="section-eyebrow">Technical Arsenal</span>
-          <h2 class="section-title">Skills &amp; Capabilities</h2>
-          <p class="section-subtitle">
-            Full-spectrum expertise spanning Generative AI orchestration, cloud-native Azure engineering, .NET ecosystems, and regulated data platforms.
-          </p>
-        </div>
-
-        <div class="skill-filters reveal" role="tablist" aria-label="Skill categories">
-          <button class="filter-btn active" data-filter="all">All Core</button>
-          <button class="filter-btn" data-filter="ai">GenAI &amp; AI</button>
-          <button class="filter-btn" data-filter="cloud">Azure &amp; DevOps</button>
-          <button class="filter-btn" data-filter="backend">.NET &amp; Backend</button>
-          <button class="filter-btn" data-filter="frontend">Frontend &amp; Data</button>
-        </div>
-
-        <div class="skills-cloud reveal" id="skillsCloud">
-          <span class="skill-pill" data-cat="ai">Azure OpenAI</span>
-          <span class="skill-pill" data-cat="ai">Retrieval-Augmented Generation (RAG)</span>
-          <span class="skill-pill" data-cat="ai">Azure AI Foundry</span>
-          <span class="skill-pill" data-cat="ai">Semantic Kernel</span>
-          <span class="skill-pill" data-cat="ai">AutoGen</span>
-          <span class="skill-pill" data-cat="ai">Microsoft Copilot Studio</span>
-          <span class="skill-pill" data-cat="ai">Azure AI Search</span>
-          <span class="skill-pill" data-cat="ai">Embeddings &amp; Vector Search</span>
-          <span class="skill-pill" data-cat="ai">LLM-as-a-Judge</span>
-          <span class="skill-pill" data-cat="ai">Python</span>
-
-          <span class="skill-pill" data-cat="cloud">Microsoft Azure</span>
-          <span class="skill-pill" data-cat="cloud">Azure Container Apps</span>
-          <span class="skill-pill" data-cat="cloud">Azure Functions &amp; Logic Apps</span>
-          <span class="skill-pill" data-cat="cloud">Azure Service Bus</span>
-          <span class="skill-pill" data-cat="cloud">Azure Key Vault</span>
-          <span class="skill-pill" data-cat="cloud">Application Insights</span>
-          <span class="skill-pill" data-cat="cloud">Kubernetes</span>
-          <span class="skill-pill" data-cat="cloud">CI/CD &amp; DevOps</span>
-          <span class="skill-pill badge-verified" data-cat="cloud">Git ✓</span>
-
-          <span class="skill-pill badge-verified" data-cat="backend">C# ✓</span>
-          <span class="skill-pill" data-cat="backend">.NET 8 / .NET Core</span>
-          <span class="skill-pill badge-verified" data-cat="backend">.NET Framework ✓</span>
-          <span class="skill-pill" data-cat="backend">ASP.NET MVC &amp; Web API</span>
-          <span class="skill-pill" data-cat="backend">Microservices &amp; Systems Design</span>
-          <span class="skill-pill" data-cat="backend">REST APIs &amp; SignalR</span>
-          <span class="skill-pill badge-verified" data-cat="backend">OOP ✓</span>
-          <span class="skill-pill" data-cat="backend">Multithreading &amp; OCR</span>
-
-          <span class="skill-pill" data-cat="frontend">Angular</span>
-          <span class="skill-pill" data-cat="frontend">TypeScript &amp; JavaScript</span>
-          <span class="skill-pill" data-cat="frontend">Cosmos DB</span>
-          <span class="skill-pill" data-cat="frontend">Microsoft SQL Server</span>
-          <span class="skill-pill" data-cat="frontend">Azure Data Lake &amp; Blob Storage</span>
-          <span class="skill-pill" data-cat="frontend">HL7 / FHIR / ICD</span>
-        </div>
-        <p class="skills-note reveal">✓ Indicates LinkedIn Skill Assessment passed</p>
-      </div>
-    </section>
-
-    <!-- Education & Testimonial -->
-    <section class="section" id="education">
-      <div class="container dual-grid">
-        <div class="glass-card edu-block reveal">
-          <span class="section-eyebrow">Education</span>
-          <h2 class="card-heading">Academic Foundation</h2>
-          <div class="edu-list">
-            <div class="edu-item">
-              <h4>Master of Computer Applications (MCA)</h4>
-              <p class="edu-school">RK University · Computer Science</p>
-              <span class="edu-date">2015 – 2017</span>
-            </div>
-            <div class="edu-item">
-              <h4>Bachelor of Computer Applications (BCA)</h4>
-              <p class="edu-school">Kamani Science College, Amreli · Computer Science</p>
-              <span class="edu-date">2012 – 2015</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="glass-card quote-block reveal">
-          <span class="section-eyebrow">Recommendation</span>
-          <h2 class="card-heading">Colleague Endorsement</h2>
-          <blockquote class="testimonial-quote">
-            “There is no better colleague than Jayesh. He is one of the most dedicated technology expert professionals. His expertise as a developer is considerable, and it helped our team come up with more efficient solutions on different projects. I highly recommend Jayesh.”
-          </blockquote>
-          <div class="quote-author">
-            <div class="author-avatar">SS</div>
-            <div>
-              <strong>Sejal Sosa</strong>
-              <span>Studied &amp; collaborated together · April 2022</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section class="section" id="contact">
-      <div class="container">
-        <div class="contact-card glass-card reveal">
-          <div class="contact-copy">
-            <span class="section-eyebrow">Get In Touch</span>
-            <h2>Let’s Architect Your Next AI Platform</h2>
-            <p>
-              Available for GenAI Architect, Staff AI Engineer, Lead AI Engineer roles, and enterprise AI &amp; cloud consulting.
+            <h1 class="hero-title">
+              From fragile AI pilots to <span class="serif-accent">production-grade</span> enterprise platforms.
+            </h1>
+            <p class="hero-lead">
+              <strong>Jayesh Dengada</strong> bridges cutting-edge Generative AI with enterprise engineering—designing secure, observable, cost-efficient platforms using <strong>Azure OpenAI, RAG, Agentic AI, .NET/C#, and Python</strong>.
             </p>
-            <div class="services-list">
-              <span>AI &amp; RAG Architecture</span>
-              <span>Cloud &amp; SaaS Development</span>
-              <span>Enterprise .NET / Azure</span>
-              <span>IT Consulting</span>
+            <div class="hero-actions">
+              <a href="#showcase" class="btn btn-primary">
+                <span>Explore Production Showcase</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </a>
+              <a href="https://www.linkedin.com/in/jdengada/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">LinkedIn Profile</a>
+              <a href="#contact" class="btn btn-outline">Get in Touch</a>
+            </div>
+            <div class="hero-proof">
+              <span><i></i>10+ Years Experience</span>
+              <span><i></i>FNF India · Healthcare · Energy</span>
+              <span><i></i>Ahmedabad &amp; Bengaluru, India</span>
             </div>
           </div>
 
-          <div class="contact-methods">
-            <a href="mailto:jayesh.dengada8@gmail.com" class="contact-item">
-              <div class="contact-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          <!-- Interactive Control Plane Preview -->
+          <aside class="control-plane reveal" aria-label="Production AI Control Plane">
+            <div class="cp-header">
+              <span class="cp-title">Enterprise AI Control Plane</span>
+              <span class="cp-status"><span class="live-dot"></span>Production Pattern</span>
+            </div>
+            <div class="cp-tabs" role="tablist" aria-label="Control plane lenses">
+              <button type="button" class="cp-tab active" data-cp="security" id="cpTab-security" role="tab" aria-selected="true" aria-controls="cpSpecBox">Security &amp; Privacy</button>
+              <button type="button" class="cp-tab" data-cp="evaluation" id="cpTab-evaluation" role="tab" aria-selected="false" aria-controls="cpSpecBox">Eval &amp; Grounding</button>
+              <button type="button" class="cp-tab" data-cp="finops" id="cpTab-finops" role="tab" aria-selected="false" aria-controls="cpSpecBox">FinOps &amp; SLA</button>
+            </div>
+            <div class="cp-body">
+              <div class="cp-flow" id="cpFlow">
+                <button type="button" class="cp-node is-focus" data-cp-node="ingress" aria-pressed="false">
+                  <span class="cp-node-tag">01 · INGRESS</span>
+                  <strong class="cp-node-title">RBAC &amp; Private API</strong>
+                </button>
+                <button type="button" class="cp-node" data-cp-node="retrieval" aria-pressed="false">
+                  <span class="cp-node-tag">02 · RETRIEVAL</span>
+                  <strong class="cp-node-title">Hybrid Vector Index</strong>
+                </button>
+                <button type="button" class="cp-node" data-cp-node="guardrail" aria-pressed="false">
+                  <span class="cp-node-tag">03 · GUARDRAIL</span>
+                  <strong class="cp-node-title">Groundedness Gate</strong>
+                </button>
+                <button type="button" class="cp-node is-focus" data-cp-node="telemetry" aria-pressed="false">
+                  <span class="cp-node-tag">04 · TELEMETRY</span>
+                  <strong class="cp-node-title">Audited Output</strong>
+                </button>
               </div>
-              <div>
-                <span class="contact-label">Email</span>
-                <strong>jayesh.dengada8@gmail.com</strong>
+              <div class="cp-spec-box" id="cpSpecBox" role="tabpanel" aria-labelledby="cpTab-security">
+                <h4 id="cpSpecTitle">Zero-Trust Enterprise Boundary</h4>
+                <p id="cpSpecDesc">Private Azure OpenAI endpoints, Key Vault secret governance, and role-scoped retrieval ensuring proprietary documents never leak across tenant boundaries.</p>
               </div>
-            </a>
+            </div>
+          </aside>
+        </div>
 
-            <button class="contact-item copy-btn" data-copy="+91 9998482281" type="button">
-              <div class="contact-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-              </div>
-              <div>
-                <span class="contact-label">Phone (Click to copy)</span>
-                <strong id="phoneText">+91 9998482281</strong>
-              </div>
-            </button>
-
-            <a href="https://www.linkedin.com/in/jdengada/" target="_blank" rel="noopener noreferrer" class="contact-item">
-              <div class="contact-icon">
-                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
-              </div>
-              <div>
-                <span class="contact-label">LinkedIn</span>
-                <strong>linkedin.com/in/jdengada</strong>
-              </div>
-            </a>
-
-            <a href="https://github.com/jdengada3/" target="_blank" rel="noopener noreferrer" class="contact-item">
-              <div class="contact-icon">
-                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"/></svg>
-              </div>
-              <div>
-                <span class="contact-label">GitHub</span>
-                <strong>github.com/jdengada3</strong>
-              </div>
-            </a>
+        <!-- Key Impact Metrics -->
+        <div class="metrics-strip reveal">
+          <div class="metric-cell">
+            <span class="metric-num">~70%</span>
+            <span class="metric-label">Document &amp; OCR Pipeline Speedup</span>
           </div>
+          <div class="metric-cell">
+            <span class="metric-num">4 Flagship</span>
+            <span class="metric-label">Production Systems Delivered</span>
+          </div>
+          <div class="metric-cell">
+            <span class="metric-num">10+ Yrs</span>
+            <span class="metric-label">Enterprise .NET, Cloud &amp; AI</span>
+          </div>
+          <div class="metric-cell">
+            <span class="metric-num">7,500+</span>
+            <span class="metric-label">LinkedIn Followers</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Production Showcase -->
+    <section class="section" id="showcase">
+      <div class="container">
+        <div class="section-head-row reveal">
+          <div>
+            <span class="section-label">Production Showcase</span>
+            <h2 class="section-heading">Flagship Systems Engineered for Scale</h2>
+          </div>
+          <p class="section-intro">
+            Inspect the live architectural blueprints, security boundaries, and verified business outcomes of four enterprise platforms.
+          </p>
+        </div>
+
+        <div class="showcase-tabs reveal" role="tablist" aria-label="Production systems">
+          <button type="button" class="showcase-tab active" data-sys="genai" id="sysTab-genai" role="tab" aria-selected="true" aria-controls="showcaseStage">
+            <span class="st-num">01 · GENERATIVE AI</span>
+            <span class="st-title">Enterprise GenAI &amp; RAG</span>
+            <span class="st-domain">Document Intelligence</span>
+          </button>
+          <button type="button" class="showcase-tab" data-sys="calpine" id="sysTab-calpine" role="tab" aria-selected="false" aria-controls="showcaseStage">
+            <span class="st-num">02 · ENERGY CLOUD</span>
+            <span class="st-title">Calpine Event Platform</span>
+            <span class="st-domain">High-Throughput Pub/Sub</span>
+          </button>
+          <button type="button" class="showcase-tab" data-sys="ecms" id="sysTab-ecms" role="tab" aria-selected="false" aria-controls="showcaseStage">
+            <span class="st-num">03 · ENTERPRISE SAAS</span>
+            <span class="st-title">eCMS Governance Core</span>
+            <span class="st-domain">Security &amp; Observability</span>
+          </button>
+          <button type="button" class="showcase-tab" data-sys="clinical" id="sysTab-clinical" role="tab" aria-selected="false" aria-controls="showcaseStage">
+            <span class="st-num">04 · HEALTHCARE</span>
+            <span class="st-title">Clinical EHR &amp; PHI</span>
+            <span class="st-domain">HL7 / FHIR Interoperability</span>
+          </button>
+        </div>
+
+        <div class="showcase-stage reveal" id="showcaseStage" role="tabpanel" aria-labelledby="sysTab-genai">
+          <div class="diagram-pane">
+            <div class="diagram-meta">
+              <span class="diagram-caption" id="diagramCaption">Topology · Hybrid RAG &amp; RBAC Boundary</span>
+              <span class="diagram-caption" id="diagramLayerTag">Azure Private Cloud</span>
+            </div>
+            <div class="diagram-svg-wrap" id="diagramSvgWrap">
+              <!-- Populated by script.js -->
+            </div>
+            <div class="diagram-inspector" id="diagramInspector" aria-live="polite">
+              <span class="di-label" id="diLabel">Component Inspector · Click any node above</span>
+              <span class="di-text" id="diText">Select a node in the blueprint to inspect its role, protocols, and production guardrails.</span>
+            </div>
+            <div class="diagram-legend">
+              <span><i class="legend-dot"></i>Active Production Component</span>
+              <span><i class="legend-line"></i>Private Governance / Telemetry Flow</span>
+            </div>
+          </div>
+
+          <div class="dossier-pane" id="dossierPane">
+            <div>
+              <div class="dossier-pane-head">
+                <span class="dp-tag" id="dpTag">Generative AI · FNF India · 2024 – Present</span>
+                <h3 id="dpTitle">Enterprise GenAI &amp; Hybrid RAG Platform</h3>
+              </div>
+
+              <div class="dp-blocks" style="margin-top: 1.25rem;">
+                <div class="dp-block">
+                  <h4>Business Challenge</h4>
+                  <p id="dpProblem">Enable trusted, low-hallucination document intelligence across complex internal repositories without exposing proprietary data.</p>
+                </div>
+                <div class="dp-block">
+                  <h4>Production Architecture</h4>
+                  <p id="dpArch">Automated Azure Blob &amp; Logic Apps ingestion feeding hybrid lexical + vector indexing in Azure AI Search, orchestrated via Azure OpenAI and .NET Core APIs.</p>
+                </div>
+                <div class="dp-block dp-outcome">
+                  <h4>Verified Business Outcome</h4>
+                  <p id="dpOutcome">Production-grade grounded Q&amp;A with citation fidelity, enterprise RBAC isolation, and deterministic latency budgets.</p>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="dp-controls" id="dpControls">
+                <span>Azure OpenAI</span>
+                <span>Azure AI Search</span>
+                <span>Hybrid Vector RAG</span>
+                <span>.NET Core API</span>
+                <span>Angular</span>
+                <span>Enterprise RBAC</span>
+              </div>
+
+              <div class="stage-nav">
+                <button type="button" class="stage-step-btn" id="prevSysBtn" aria-label="Previous system">← Previous</button>
+                <span class="stage-counter" id="stageCounter">01 / 04</span>
+                <button type="button" class="stage-step-btn" id="nextSysBtn" aria-label="Next system">Next →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reference Architecture -->
+    <section class="section" id="architecture">
+      <div class="container">
+        <div class="section-head-row reveal">
+          <div>
+            <span class="section-label">Reference Architecture</span>
+            <h2 class="section-heading">How Production GenAI Runs Behind the Firewall</h2>
+          </div>
+          <p class="section-intro">
+            A four-layer blueprint engineered to move organizations cleanly from experimentation to audited enterprise operations.
+          </p>
+        </div>
+
+        <div class="arch-grid reveal">
+          <div class="arch-col">
+            <span class="arch-col-num">01 / ORCHESTRATION</span>
+            <h3>Agentic &amp; Prompt Control</h3>
+            <p>Deterministic tool routing, structured outputs, and multi-agent workflows bound to business rules.</p>
+            <ul class="arch-list">
+              <li><span>Azure OpenAI &amp; AI Foundry</span></li>
+              <li><span>Semantic Kernel &amp; AutoGen</span></li>
+              <li><span>Microsoft Copilot Studio</span></li>
+              <li><span>Python &amp; Prompt Engineering</span></li>
+            </ul>
+          </div>
+
+          <div class="arch-col">
+            <span class="arch-col-num">02 / KNOWLEDGE</span>
+            <h3>Hybrid Retrieval &amp; Grounding</h3>
+            <p>Domain-tuned chunking, automated document ingestion, and semantic + vector search ranking.</p>
+            <ul class="arch-list">
+              <li><span>Azure AI Search (Cognitive)</span></li>
+              <li><span>RAG · Embeddings · Vector</span></li>
+              <li><span>Azure Logic Apps &amp; Data Lake</span></li>
+              <li><span>Multithreaded OCR &amp; Parsing</span></li>
+            </ul>
+          </div>
+
+          <div class="arch-col">
+            <span class="arch-col-num">03 / ASSURANCE</span>
+            <h3>Evaluation &amp; Observability</h3>
+            <p>Automated quality gates and distributed tracing measuring groundedness, latency, and token cost.</p>
+            <ul class="arch-list">
+              <li><span>LLM-as-a-Judge Evaluation</span></li>
+              <li><span>Application Insights &amp; CI/CD</span></li>
+              <li><span>Azure Key Vault &amp; RBAC</span></li>
+              <li><span>Git</span><span class="verified-badge" title="LinkedIn Skill Assessment Passed">✓</span></li>
+            </ul>
+          </div>
+
+          <div class="arch-col">
+            <span class="arch-col-num">04 / ENTERPRISE CORE</span>
+            <h3>Cloud &amp; Regulated Backbone</h3>
+            <p>Resilient microservices, asynchronous event topologies, and compliant enterprise data stores.</p>
+            <ul class="arch-list">
+              <li><span>C# &amp; .NET 10 / .NET Core</span><span class="verified-badge" title="LinkedIn Skill Assessment Passed">✓</span></li>
+              <li><span>.NET Framework &amp; OOP</span><span class="verified-badge" title="LinkedIn Skill Assessment Passed">✓</span></li>
+              <li><span>Angular · TypeScript · SignalR</span></li>
+              <li><span>Service Bus · Cosmos DB · SQL</span></li>
+              <li><span>Kubernetes · HL7 / FHIR / ICD</span></li>
+            </ul>
+          </div>
+        </div>
+        <p class="arch-footnote reveal">✓ Verified via LinkedIn Skill Assessment (C#, .NET Framework, OOP, Git)</p>
+      </div>
+    </section>
+
+    <!-- Production Governance -->
+    <section class="section" id="governance">
+      <div class="container editorial-split">
+        <div class="editorial-sticky reveal">
+          <span class="section-label">Production Governance</span>
+          <h2 class="section-heading">Engineered for <span class="serif-accent">accountability</span>, not demos.</h2>
+          <p class="section-intro">
+            Engineering leaders and enterprise teams need clear guarantees on data privacy, model reliability, and cost predictability before shipping AI to production.
+          </p>
+          <div class="governance-callout">
+            <strong>Regulated-sector DNA:</strong> Years of architecting clinical PHI pipelines (HL7/FHIR), energy-grid messaging, and eDiscovery systems ensure governance and auditability are built in from line one.
+          </div>
+        </div>
+
+        <div class="gov-grid">
+          <article class="gov-item reveal">
+            <span class="gov-num">01 / DATA PRIVACY</span>
+            <h3>Private Tenant Isolation</h3>
+            <p>Deploy within private Azure networks with RBAC-scoped retrieval, Key Vault secret hygiene, and zero public model training exposure.</p>
+          </article>
+
+          <article class="gov-item reveal">
+            <span class="gov-num">02 / AUDITABILITY</span>
+            <h3>Traceable Decision Audit Trails</h3>
+            <p>Full prompt, retrieved-chunk, and response lineage logged via Application Insights so regulated workflows remain inspectable and human-verifiable.</p>
+          </article>
+
+          <article class="gov-item reveal">
+            <span class="gov-num">03 / QUALITY GATES</span>
+            <h3>Continuous Groundedness Eval</h3>
+            <p>LLM-as-a-Judge evaluation harnesses verify retrieval relevance and citation accuracy before prompt or model changes reach production users.</p>
+          </article>
+
+          <article class="gov-item reveal">
+            <span class="gov-num">04 / FINOPS &amp; RELIABILITY</span>
+            <h3>Predictable Unit Economics</h3>
+            <p>Token-budget monitoring, intelligent model tiering, and asynchronous Service Bus decoupling prevent runaway inference spend under enterprise traffic.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Delivery Pedigree & Advisory -->
+    <section class="section" id="pedigree">
+      <div class="container pedigree-layout">
+        <div class="reveal">
+          <span class="section-label">Experience &amp; Track Record</span>
+          <h2 class="section-heading">10+ Years Across Production Domains</h2>
+          <p class="section-intro" style="margin-bottom: 2rem;">
+            Progressive engineering leadership across enterprise Generative AI, energy cloud systems, regulated healthcare, and document intelligence.
+          </p>
+
+          <div class="pedigree-table">
+            <div class="pedigree-row">
+              <div class="pedigree-sector">
+                FNF India
+                <span class="pedigree-dates">Sep 2024 – Present</span>
+              </div>
+              <div class="pedigree-detail">
+                <div class="pedigree-detail-top">
+                  <div>
+                    <h4>Senior Software Engineer · Bengaluru (Hybrid)</h4>
+                    <p>Architected enterprise GenAI &amp; RAG platform using Azure OpenAI, Azure AI Search, Logic Apps, Blob Storage, .NET Core Web API, and Angular.</p>
+                  </div>
+                  <button type="button" class="pedigree-toggle" aria-expanded="false" aria-controls="exp-fnf">Details +</button>
+                </div>
+                <div class="pedigree-expand" id="exp-fnf">
+                  <ul>
+                    <li>Designed end-to-end RAG pipelines—document ingestion, chunking strategies, embedding generation, vector indexing, and response orchestration.</li>
+                    <li>Implemented semantic and hybrid search using embeddings in Azure AI Search across large internal repositories.</li>
+                    <li>Owned full-stack AI integration via .NET Core Web API and Angular with automated Blob Storage &amp; Logic Apps ingestion and RBAC controls.</li>
+                  </ul>
+                  <div class="pedigree-stack">Azure OpenAI · RAG · Embeddings · Azure AI Search · .NET Core · Angular · Logic Apps · SQL Server</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="pedigree-row">
+              <div class="pedigree-sector">
+                HansIT Serv
+                <span class="pedigree-dates">Nov 2022 – Aug 2024</span>
+              </div>
+              <div class="pedigree-detail">
+                <div class="pedigree-detail-top">
+                  <div>
+                    <h4>Sr. Full Stack .NET Developer · Tech Lead (Remote)</h4>
+                    <p>Led cloud-native architecture for Calpine Energy Solutions and eCMS using .NET 10 microservices, Service Bus, Cosmos DB, Key Vault, and App Insights.</p>
+                  </div>
+                  <button type="button" class="pedigree-toggle" aria-expanded="false" aria-controls="exp-hansit">Details +</button>
+                </div>
+                <div class="pedigree-expand" id="exp-hansit">
+                  <ul>
+                    <li>Acted as Technical Lead across cloud-native enterprise applications, owning backend, cloud, and integration architecture.</li>
+                    <li>Architected modular .NET 10 microservices integrating App Services, Service Bus, Queues, Key Vault, App Insights, Cosmos DB, and Blob Storage.</li>
+                    <li>Implemented CI/CD pipelines and distributed observability, improving release reliability and incident diagnosis.</li>
+                  </ul>
+                  <div class="pedigree-stack">.NET 10 · C# · Web API · Angular · Service Bus · Cosmos DB · Key Vault · App Insights · CI/CD</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="pedigree-row">
+              <div class="pedigree-sector">
+                HealthTech India
+                <span class="pedigree-dates">Jul 2019 – Nov 2022</span>
+              </div>
+              <div class="pedigree-detail">
+                <div class="pedigree-detail-top">
+                  <div>
+                    <h4>Sr. Software Developer · Ahmedabad</h4>
+                    <p>Built clinical EHR pipelines normalizing HL7, FHIR, and ICD data while safeguarding PHI using C#/.NET, SQL Server, and Puppeteer automation.</p>
+                  </div>
+                  <button type="button" class="pedigree-toggle" aria-expanded="false" aria-controls="exp-healthtech">Details +</button>
+                </div>
+                <div class="pedigree-expand" id="exp-healthtech">
+                  <ul>
+                    <li>Architected clinical data pipelines handling structured and unstructured medical data across multiple EHR systems.</li>
+                    <li>Designed interoperability workflows normalizing HL7, FHIR, ICD, and custom JSON formats while maintaining PHI compliance.</li>
+                    <li>Built automated data ingestion and scraping frameworks using C#/.NET, HTML Agility Pack, and headless Puppeteer.</li>
+                  </ul>
+                  <div class="pedigree-stack">.NET 6 · C# · HL7 · FHIR · ICD · SQL Server · HTML Agility Pack · Puppeteer</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="pedigree-row">
+              <div class="pedigree-sector">
+                Knovos
+                <span class="pedigree-dates">Dec 2016 – Jul 2019</span>
+              </div>
+              <div class="pedigree-detail">
+                <div class="pedigree-detail-top">
+                  <div>
+                    <h4>Software Engineer · Gandhinagar</h4>
+                    <p>Led desktop-to-ASP.NET migration and multithreaded OCR/document extraction pipelines, achieving up to ~70% performance improvement at scale.</p>
+                  </div>
+                  <button type="button" class="pedigree-toggle" aria-expanded="false" aria-controls="exp-knovos">Details +</button>
+                </div>
+                <div class="pedigree-expand" id="exp-knovos">
+                  <ul>
+                    <li>Modernized a large-scale desktop product into an ASP.NET web architecture for improved scalability and maintainability.</li>
+                    <li>Re-engineered document processing and text extraction pipelines, achieving up to ~70% faster throughput on native and scanned files.</li>
+                    <li>Built multithreaded OCR extraction, embedded content parsing, and search/indexing subsystems for enterprise eDiscovery.</li>
+                  </ul>
+                  <div class="pedigree-stack">C# · ASP.NET · WCF · SignalR · Multithreading · OCR · Ext JS · SQL Server</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="edu-footnote">
+            <strong>Education:</strong> Master of Computer Applications (MCA), RK University (2015–2017) · Bachelor of Computer Applications (BCA), Kamani Science College, Amreli.
+          </div>
+        </div>
+
+        <div class="reveal">
+          <span class="section-label">Collaboration &amp; Services</span>
+          <h2 class="section-heading">How We Work Together</h2>
+          <p class="section-intro" style="margin-bottom: 2rem;">
+            Partnering with hiring teams and enterprise clients—available for Staff / Lead / Architect roles as well as application, cloud, and SaaS consulting.
+          </p>
+
+          <div class="advisory-stack">
+            <div class="advisory-card">
+              <span class="advisory-tag">LEADERSHIP &amp; ROLES</span>
+              <h3>GenAI Architect · Staff / Lead AI Engineer</h3>
+              <p>Driving AI strategy, reference architectures, RAG evaluation standards, and cross-functional engineering delivery.</p>
+            </div>
+
+            <div class="advisory-card">
+              <span class="advisory-tag">CLIENT SERVICE 01</span>
+              <h3>AI, Cloud &amp; SaaS Development</h3>
+              <p>End-to-end delivery of production Azure OpenAI, Semantic Kernel, AutoGen, .NET 10, and Python applications.</p>
+            </div>
+
+            <div class="advisory-card">
+              <span class="advisory-tag">CLIENT SERVICE 02</span>
+              <h3>Architecture Review &amp; IT Consulting</h3>
+              <p>Modernizing legacy systems into event-driven Azure architectures with Service Bus, Key Vault, and full observability.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact-section" id="contact">
+      <div class="container contact-grid">
+        <div class="reveal">
+          <span class="section-label">Get In Touch</span>
+          <h2 class="section-heading">Let’s discuss a role, project, or architecture review.</h2>
+          <p class="section-intro">
+            Open to Senior / Staff / Principal AI Engineer &amp; GenAI Architect roles, as well as strategic consulting for enterprise AI and cloud modernization.
+          </p>
+          <div class="tz-note">
+            <span class="live-dot"></span>
+            <span>Ahmedabad · Bengaluru, India · Collaborating Worldwide</span>
+          </div>
+        </div>
+
+        <div class="contact-list reveal">
+          <div class="contact-row contact-row-dual">
+            <a href="mailto:jayesh.dengada8@gmail.com" class="contact-row-main">
+              <span class="contact-row-label">Direct Email · Opens Mail</span>
+              <span class="contact-row-value">jayesh.dengada8@gmail.com</span>
+            </a>
+            <div class="contact-row-actions">
+              <button type="button" class="contact-copy-btn" data-copy="jayesh.dengada8@gmail.com">Copy</button>
+            </div>
+          </div>
+
+          <div class="contact-row">
+            <div class="contact-row-main">
+              <span class="contact-row-label">Telephone</span>
+              <span class="contact-row-value">**********</span>
+            </div>
+            <span class="contact-row-muted">On request</span>
+          </div>
+
+          <a href="https://www.linkedin.com/in/jdengada/" target="_blank" rel="noopener noreferrer" class="contact-row">
+            <span class="contact-row-label">LinkedIn</span>
+            <span class="contact-row-value">linkedin.com/in/jdengada ↗</span>
+          </a>
+
+          <a href="https://github.com/jdengada3/" target="_blank" rel="noopener noreferrer" class="contact-row">
+            <span class="contact-row-label">GitHub</span>
+            <span class="contact-row-value">github.com/jdengada3 ↗</span>
+          </a>
         </div>
       </div>
     </section>
@@ -572,10 +552,12 @@
 
   <footer class="footer">
     <div class="container footer-inner">
-      <p>© <span id="year"></span> Jayesh Dengada. Built for speed &amp; hosted on Cloudflare Pages.</p>
-      <a href="#hero" class="back-top">Back to top ↑</a>
+      <p>© <span id="year"></span> Jayesh Dengada · Enterprise GenAI &amp; Cloud Architecture.</p>
+      <a href="#hero">Back to top ↑</a>
     </div>
   </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="script.js"></script>
 </body>
