@@ -24,7 +24,7 @@ export function ArchitectureExplorer() {
       </div>
 
       {/* Interactive Layer Selector */}
-      <div className="grid grid-cols-2 gap-2 mb-4">
+      <div className="grid grid-cols-1 gap-2 mb-4 sm:grid-cols-2">
         {ARCHITECTURE_LAYERS.map((layer) => {
           const isActive = layer.id === activeId;
           return (
@@ -41,7 +41,7 @@ export function ArchitectureExplorer() {
               <span className="font-mono-code text-[11px] uppercase tracking-wider text-[var(--accent)]">
                 Layer {layer.step}
               </span>
-              <p className="mt-0.5 text-xs font-semibold text-[var(--text)] line-clamp-1">
+              <p className="mt-0.5 text-xs font-semibold text-[var(--text)] leading-snug">
                 {layer.title}
               </p>
             </button>

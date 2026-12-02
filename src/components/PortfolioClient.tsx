@@ -9,7 +9,6 @@ import {
   CASE_STUDIES,
   SKILLS,
   EDUCATION,
-  RECOMMENDATION,
   CaseStudy,
 } from "@/data/portfolio";
 import { SpotlightCard } from "./SpotlightCard";
@@ -161,16 +160,16 @@ export function PortfolioClient() {
             ))}
           </nav>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={() => setCmdOpen(true)}
               aria-label="Open command palette"
-              className="hidden items-center gap-2 rounded-xl border border-[var(--border)] bg-slate-500/5 px-3 py-1.5 text-xs text-[var(--text-muted)] transition hover:border-[var(--border-hover)] hover:text-[var(--text)] sm:inline-flex cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-xl border border-[var(--border)] bg-slate-500/5 px-2.5 sm:px-3 py-1.5 text-xs text-[var(--text-muted)] transition hover:border-[var(--border-hover)] hover:text-[var(--text)] cursor-pointer"
             >
               <Command className="h-3.5 w-3.5 text-[var(--accent)]" />
-              <span>Quick Menu</span>
-              <kbd className="rounded bg-slate-500/15 px-1.5 py-0.5 font-mono-code text-[10px]">
+              <span className="hidden sm:inline">Quick Menu</span>
+              <kbd className="hidden sm:inline rounded bg-slate-500/15 px-1.5 py-0.5 font-mono-code text-[10px]">
                 ⌘K
               </kbd>
             </button>
@@ -195,6 +194,7 @@ export function PortfolioClient() {
               type="button"
               onClick={() => setMobileOpen((v) => !v)}
               aria-label="Toggle mobile menu"
+              aria-expanded={mobileOpen}
               className="grid h-9 w-9 place-items-center rounded-xl border border-[var(--border)] lg:hidden cursor-pointer"
             >
               {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
@@ -204,25 +204,32 @@ export function PortfolioClient() {
 
         {/* Mobile Drawer */}
         {mobileOpen && (
-          <div className="border-t border-[var(--border)] bg-[var(--surface-strong)] px-6 py-4 lg:hidden">
-            <div className="flex flex-col gap-3">
+          <div className="border-t border-[var(--border)] bg-[var(--surface-strong)] px-6 py-5 lg:hidden">
+            <div className="flex flex-col gap-3.5">
               {[
                 ["#about", "Philosophy"],
                 ["#experience", "Experience"],
                 ["#projects", "Systems"],
                 ["#skills", "Skills"],
-                ["#education", "Credentials"],
+                ["#education", "Education"],
                 ["#contact", "Contact"],
               ].map(([href, label]) => (
                 <a
                   key={href}
                   href={href}
                   onClick={() => setMobileOpen(false)}
-                  className="text-sm font-medium text-[var(--text-muted)] hover:text-[var(--accent)]"
+                  className="py-1 text-sm font-medium text-[var(--text-muted)] hover:text-[var(--accent)]"
                 >
                   {label}
                 </a>
               ))}
+              <a
+                href="#contact"
+                onClick={() => setMobileOpen(false)}
+                className="mt-1 inline-flex justify-center rounded-xl bg-gradient-to-r from-sky-500 to-indigo-500 px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-sky-500/20"
+              >
+                Let&apos;s Talk
+              </a>
             </div>
           </div>
         )}
@@ -230,15 +237,15 @@ export function PortfolioClient() {
 
       <main className="mx-auto w-[min(1180px,92%)]">
         {/* Hero */}
-        <section id="hero" className="py-16 md:py-24">
-          <div className="grid items-center gap-12 lg:grid-cols-[1.12fr_0.95fr]">
+        <section id="hero" className="py-10 sm:py-16 md:py-24">
+          <div className="grid items-center gap-10 md:gap-12 lg:grid-cols-[1.12fr_0.95fr]">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55 }}
             >
-              <div className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-sky-400/30 bg-sky-400/10 px-4 py-1.5 text-xs font-medium text-[var(--accent)]">
-                <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-400" />
+              <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-sky-400/30 bg-sky-400/10 px-3.5 py-1.5 text-[11px] sm:text-xs font-medium text-[var(--accent)]">
+                <span className="h-2 w-2 shrink-0 animate-pulse rounded-full bg-emerald-400" />
                 <span>{PROFILE.availability}</span>
               </div>
 
@@ -249,21 +256,21 @@ export function PortfolioClient() {
                 </span>
               </h1>
 
-              <p className="mt-4 text-base font-semibold text-[var(--text)] sm:text-lg">
+              <p className="mt-3.5 text-base font-semibold text-[var(--text)] sm:text-lg">
                 {PROFILE.headline} ·{" "}
                 <span className="text-[var(--text-muted)] font-normal">
                   {PROFILE.subheadline}
                 </span>
               </p>
 
-              <p className="mt-4 max-w-xl text-base leading-relaxed text-[var(--text-muted)]">
+              <p className="mt-3.5 max-w-xl text-sm sm:text-base leading-relaxed text-[var(--text-muted)]">
                 {PROFILE.summary}
               </p>
 
-              <div className="mt-8 flex flex-wrap gap-3">
+              <div className="mt-7 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap">
                 <a
                   href="#projects"
-                  className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-500 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-sky-500/25 transition hover:-translate-y-0.5"
+                  className="col-span-2 inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-500 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-sky-500/25 transition hover:-translate-y-0.5 sm:col-span-1"
                 >
                   <span>Explore Systems &amp; Work</span>
                   <ArrowRight className="h-4 w-4" />
@@ -272,7 +279,7 @@ export function PortfolioClient() {
                   href={PROFILE.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-sm font-semibold transition hover:-translate-y-0.5 hover:border-[var(--border-hover)]"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-sm font-semibold transition hover:-translate-y-0.5 hover:border-[var(--border-hover)]"
                 >
                   <LinkedInIcon className="h-4 w-4 text-[var(--accent)]" />
                   <span>LinkedIn</span>
@@ -281,7 +288,7 @@ export function PortfolioClient() {
                   href={PROFILE.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-sm font-semibold transition hover:-translate-y-0.5 hover:border-[var(--border-hover)]"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-sm font-semibold transition hover:-translate-y-0.5 hover:border-[var(--border-hover)]"
                 >
                   <GitHubIcon className="h-4 w-4 text-[var(--accent)]" />
                   <span>GitHub</span>
@@ -550,66 +557,47 @@ export function PortfolioClient() {
           </p>
         </section>
 
-        {/* Education & Recommendation */}
-        <section id="education" className="py-16 md:py-20">
-          <div className="grid gap-6 lg:grid-cols-[0.95fr_1.15fr]">
-            <SpotlightCard className="p-7">
-              <span className="font-mono-code text-xs uppercase tracking-widest text-[var(--accent)]">
-                Education
-              </span>
-              <h2 className="mt-1.5 font-display text-2xl font-bold mb-6">
-                Academic Foundation
-              </h2>
-              <div className="space-y-5">
-                {EDUCATION.map((edu) => (
-                  <div key={edu.degree} className="border-l-2 border-[var(--accent)] pl-4">
-                    <h3 className="font-display text-base font-bold">{edu.degree}</h3>
-                    <p className="text-sm text-[var(--text-muted)]">
-                      {edu.school} · {edu.field}
-                    </p>
-                    <span className="font-mono-code text-xs text-[var(--text-dim)]">
-                      {edu.dates}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </SpotlightCard>
+        {/* Education */}
+        <section id="education" className="py-14 sm:py-16 md:py-20">
+          <div className="max-w-2xl mb-8 sm:mb-10">
+            <span className="font-mono-code text-xs uppercase tracking-widest text-[var(--accent)]">
+              Education
+            </span>
+            <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight sm:text-4xl">
+              Academic Foundation
+            </h2>
+          </div>
 
-            <SpotlightCard className="p-7">
-              <span className="font-mono-code text-xs uppercase tracking-widest text-[var(--accent)]">
-                Recommendation
-              </span>
-              <h2 className="mt-1.5 font-display text-2xl font-bold mb-5">
-                Colleague Endorsement
-              </h2>
-              <blockquote className="text-base italic leading-relaxed text-[var(--text-muted)]">
-                “{RECOMMENDATION.quote}”
-              </blockquote>
-              <div className="mt-6 flex items-center gap-3.5">
-                <div className="grid h-11 w-11 place-items-center rounded-full bg-gradient-to-br from-sky-400 to-indigo-500 text-sm font-bold text-white">
-                  {RECOMMENDATION.initials}
+          <div className="grid gap-5 md:grid-cols-2">
+            {EDUCATION.map((edu) => (
+              <SpotlightCard key={edu.degree} className="p-6 md:p-7">
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                  <span className="font-mono-code text-xs text-[var(--accent)]">
+                    {edu.field}
+                  </span>
+                  <span className="font-mono-code text-xs text-[var(--text-dim)]">
+                    {edu.dates}
+                  </span>
                 </div>
-                <div>
-                  <div className="text-sm font-bold">{RECOMMENDATION.author}</div>
-                  <div className="text-xs text-[var(--text-dim)]">{RECOMMENDATION.context}</div>
-                </div>
-              </div>
-            </SpotlightCard>
+                <h3 className="font-display text-lg font-bold">{edu.degree}</h3>
+                <p className="mt-1.5 text-sm text-[var(--text-muted)]">{edu.school}</p>
+              </SpotlightCard>
+            ))}
           </div>
         </section>
 
         {/* Contact */}
-        <section id="contact" className="py-16 md:py-20">
-          <SpotlightCard className="p-7 md:p-10">
+        <section id="contact" className="py-14 sm:py-16 md:py-20">
+          <SpotlightCard className="p-5 sm:p-7 md:p-10">
             <div className="grid items-center gap-8 lg:grid-cols-[1.1fr_0.9fr]">
               <div>
                 <span className="font-mono-code text-xs uppercase tracking-widest text-[var(--accent)]">
                   Get In Touch
                 </span>
-                <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight">
+                <h2 className="mt-2 font-display text-2xl sm:text-3xl font-extrabold tracking-tight">
                   Let&apos;s Architect Your Next AI Platform
                 </h2>
-                <p className="mt-3 text-base text-[var(--text-muted)]">
+                <p className="mt-3 text-sm sm:text-base text-[var(--text-muted)]">
                   Available for GenAI Architect, Staff AI Engineer, Lead AI Engineer roles, and enterprise AI &amp; cloud consulting.
                 </p>
                 <div className="mt-5 flex flex-wrap gap-2">
@@ -624,17 +612,17 @@ export function PortfolioClient() {
                 </div>
               </div>
 
-              <div className="space-y-3">
+              <div className="space-y-3 min-w-0">
                 <a
                   href={`mailto:${PROFILE.email}`}
-                  className="flex items-center gap-4 rounded-xl border border-[var(--border)] bg-slate-500/5 p-3.5 transition hover:translate-x-1 hover:border-[var(--border-hover)]"
+                  className="flex items-center gap-3.5 sm:gap-4 rounded-xl border border-[var(--border)] bg-slate-500/5 p-3.5 transition hover:translate-x-1 hover:border-[var(--border-hover)]"
                 >
                   <div className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-sky-400/10 text-[var(--accent)]">
                     <Mail className="h-5 w-5" />
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <div className="text-xs text-[var(--text-dim)]">Email</div>
-                    <div className="text-sm font-semibold">{PROFILE.email}</div>
+                    <div className="truncate text-sm font-semibold">{PROFILE.email}</div>
                   </div>
                 </a>
 

@@ -331,11 +331,3 @@ export const EDUCATION = [
     dates: "2012 – 2015",
   },
 ];
-
-export const RECOMMENDATION = {
-  quote:
-    "There is no better colleague than Jayesh. He is one of the most dedicated technology expert professionals. His expertise as a developer is considerable, and it helped our team come up with more efficient solutions on different projects. I highly recommend Jayesh.",
-  author: "Sejal Sosa",
-  initials: "SS",
-  context: "Studied & collaborated together · April 2022",
-};
